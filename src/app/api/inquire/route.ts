@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     await resend.emails.send({
       from:    FROM,
       to:      TO,
-      replyTo: d.email,
+      reply_to: d.email,
       subject: `Quick Inquiry — ${d.eventType} on ${d.eventDate}`,
       html: `
         <div style="font-family:sans-serif;max-width:500px;margin:0 auto;padding:24px;background:#FDFAF7">
