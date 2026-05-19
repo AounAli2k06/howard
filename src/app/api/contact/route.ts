@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
     await resend.emails.send({
       from:    FROM,
       to:      TO,
-      replyTo: d.email,
+      reply_to: d.email,
       subject: `New inquiry from ${d.name} — ${d.eventType}`,
       html: `
         <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;padding:32px;background:#FDFAF7">
