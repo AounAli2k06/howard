@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   HOWARD BEACH STUDIOS — GLOBAL STYLES
+   ============================================================ */
+
+@layer base {
+  :root {
+    --ivory: #FDFAF7;
+    --ivory-dark: #F5EDE0;
+    --gold: #C9A96E;
+    --gold-light: #E8C98A;
+    --gold-dark: #9A7535;
+    --blush: #E8D5C4;
+    --text-primary: #1C1917;
+    --text-secondary: #57534E;
+    --text-muted: #A8A29E;
+    --border: #E7DDD2;
+    --transition: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--ivory);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 3px;
+  }
+
+  /* Selection color */
+  ::selection {
+    background-color: #E8C98A40;
+    color: var(--text-primary);
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* ── Typography ── */
+  .heading-display {
+    @apply font-serif font-light tracking-tight;
+  }
+
+  .heading-xl {
+    @apply font-serif text-5xl md:text-6xl lg:text-7xl font-light tracking-tight leading-none;
+  }
+
+  .heading-lg {
+    @apply font-serif text-4xl md:text-5xl font-light tracking-tight leading-tight;
+  }
+
+  .heading-md {
+    @apply font-serif text-3xl md:text-4xl font-light tracking-tight;
+  }
+
+  .heading-sm {
+    @apply font-serif text-2xl md:text-3xl font-light;
+  }
+
+  .label-sm {
+    @apply font-sans text-xs font-medium tracking-[0.15em] uppercase text-gold-500;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-gold-500 text-white font-sans font-medium text-sm
+           px-8 py-4 rounded-full
+           transition-all duration-300
+           hover:bg-gold-600 hover:shadow-gold hover:-translate-y-0.5
+           active:scale-95
+           focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           border border-stone-800 text-stone-800 font-sans font-medium text-sm
+           px-8 py-4 rounded-full
+           transition-all duration-300
+           hover:bg-stone-800 hover:text-white hover:-translate-y-0.5
+           active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           text-stone-600 font-sans font-medium text-sm
+           px-4 py-2
+           transition-all duration-200
+           hover:text-stone-900;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white rounded-3xl shadow-soft
+           transition-all duration-500 ease-out-expo
+           hover:shadow-medium hover:-translate-y-1;
+  }
+
+  .card-bordered {
+    @apply border border-[#E7DDD2] rounded-3xl
+           transition-all duration-500 ease-out-expo
+           hover:shadow-soft hover:-translate-y-0.5;
+  }
+
+  /* ── Image containers ── */
+  .img-wrapper {
+    @apply relative overflow-hidden rounded-2xl bg-ivory-300;
+  }
+
+  /* ── Section spacing ── */
+  .section {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .section-sm {
+    @apply py-12 md:py-16;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Divider ── */
+  .divider-gold {
+    @apply w-12 h-px bg-gold-500 mx-auto;
+  }
+
+  /* ── Skeleton loader ── */
+  .skeleton {
+    @apply bg-gradient-to-r from-ivory-200 via-ivory-300 to-ivory-200
+           bg-[length:200%_100%]
+           animate-shimmer rounded-2xl;
+  }
+
+  /* ── Nav link ── */
+  .nav-link {
+    @apply font-sans text-sm font-medium text-stone-600
+           transition-colors duration-200
+           hover:text-stone-900
+           relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px
+           after:bg-gold-500 after:transition-all after:duration-300
+           hover:after:w-full;
+  }
+
+  /* ── Gold accent line ── */
+  .accent-line {
+    @apply w-16 h-0.5 bg-gold-500;
+  }
+}
+
+@layer utilities {
+  /* Scroll reveal — initial state (used with Framer Motion) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  /* Text balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Custom cursor area */
+  .cursor-area {
+    cursor: none;
+  }
+}
+
+/* ── Lightbox overrides ── */
+.yarl__container {
+  background: rgba(28, 25, 23, 0.96) !important;
+  backdrop-filter: blur(20px);
+}
+
+.yarl__button {
+  color: #C9A96E !important;
+}
+
+.yarl__navigation_next,
+.yarl__navigation_prev {
+  background: rgba(201, 169, 110, 0.15) !important;
+  border-radius: 50% !important;
+}
+
+/* ── Page transition overlay ── */
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--ivory);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Hide scrollbar cross-browser */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
