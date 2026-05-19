@@ -483,7 +483,7 @@ function PackageEditor({ pkg, onSave }: { pkg: any; onSave: (p: any) => void }) 
 
   const handleSave = async () => {
     setSaving(true)
-    await onSave({ ...local, features: featuresText.split('\n').map(f => f.trim()).filter(Boolean) })
+    await onSave({ ...local, features: featuresText.split('\n').map((f: string) => f.trim()).filter(Boolean) })
     setSaving(false)
     setSaved(true)
     setTimeout(() => setSaved(false), 2000)
